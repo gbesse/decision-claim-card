@@ -34,7 +34,13 @@ def card(data, source_url, digest, lang="en"):
     license_name = escape(data.get("licence") or "unspecified")
     lines = [f"# {w['title']}: {name}", "", f"- **{w['model']}:** {name}",
              f"- **{w['metric']}:** {accuracy:.1%}", f"- **{w['sample']}:** {count}"]
-    if isinstance(coverage, (float, int)) and not isinstance(coverage, bool):
+    if coverage is not None:
+        if type(coverage) not in (int,float) or not 0 <= coverage <= 1:
+            raise ValueError({
+                "fr":"La couverture doit être comprise entre 0 et 1.",
+                "en":"Coverage must be between 0 and 1.",
+                "es":"La cobertura debe estar entre 0 y 1.",
+            }[lang])
         lines.append(f"- **{w['coverage']}:** {coverage:.1%}")
     lines += [f"- **{w['license']}:** {license_name}",
               f"- **{w['source']}:** [{source_url}]({source_url})",
