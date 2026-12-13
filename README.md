@@ -42,3 +42,12 @@ python3 -m unittest discover -s tests -v
 ```
 
 MIT · v0.1.0-alpha.1
+
+
+## Mise à jour / Update / Actualización
+
+Une couverture fournie doit être comprise entre 0 et 1 pour être publiée dans la fiche.
+
+Require supplied benchmark coverage to be within zero and one.
+
+Requerir que la cobertura proporcionada esté entre cero y uno.
